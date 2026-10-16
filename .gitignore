@@ -1,0 +1,6 @@
+# Local environment (shared between Delta checkouts via .agents/linked)
+/.env
+
+# OS / editor
+.DS_Store
+*.swp
