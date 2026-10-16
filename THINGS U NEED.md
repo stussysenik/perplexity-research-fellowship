@@ -1,0 +1,7 @@
+- [] foundational research
+- [] product craftsmanship
+- [] Perplexity's company value people:
+        - [] precision
+        - [] signal over noise
+        - [] "epistemic" integrity
+-
