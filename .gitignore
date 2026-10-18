@@ -4,3 +4,7 @@
 # OS / editor
 .DS_Store
 *.swp
+
+# Dependencies / build output
+node_modules/
+dist/
