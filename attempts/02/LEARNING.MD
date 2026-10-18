@@ -105,3 +105,73 @@ note: right-sized tier, one concept per sentence
 
 my decisions prioritized
 ---
+
+Tailwind CSS
+---
+```
+No — no Uno. Reasons, one analogy each:
+- Native vs adapted. The registry components you'll install (assistant-ui/shadcn) speak Tailwind vivo. With Tailwind, their classes are native words; with UnoCSS they're translations you re-check for dropped shades — silent missing utilities are the worst failure mode for someone judging every pixel by eye.
+- Determinism already lives in Tailwind v4. V4 is a token engine now: @theme is a frozen table of scales (spacing, type, colors) compiled to CSS variables — the tachyons discipline, one engine. A second engine adds a second source of truth, which is the opposite of what you're buying.
+- Continuity. Attempt-01 already ran Tailwind v4 with zero glue.
+So the lock: Tailwind v4 as the only engine + real frozen tachyons CSS for the shell's scales. One analogy for the whole stack: one ruler with two sets of markings printed on it — the markings look different, the metal doesn't bend twice.
+```
+
+Next.js App Router
+--
+```
+App Router: it's not a feature we bought — it's just the file layout Next.js uses: a URL maps to a file (/ → app/page.tsx). Next.js itself is in the plan for one reason: BYOK's key must live in a server pocket so it never reaches the browser, and Next gives you those server files for free. App Router is the default configuration of that, and it's what every ecosystem doc (assistant-ui included) is written for. On the probe page it makes no visible difference whatsoever.
+```
+
+more comment learning
+---
+```
+Finding 1 — the missing half is "why not." The best modern formulation: "never tell me what, sometimes tell me why, always tell me why not." My rule recorded why we chose, not what we rejected — but the rejected path is the one that prevents re-litigation. The comment that saves future-you from re-asking is // no TanStack: one user, few fetches — revisit if fetches race, not the justification of TanStack's absence.
+Finding 2 — at many files, comments become pointers, not records. This is the ADR pattern (Nygard 2011, adopted by AWS/arc42): the full decision — context, choice, consequences, date, status — lives once in an immutable record; the comment at the code site is a one-line citation (// scales frozen: tachyons v4.12 — route A 2026-10-18). At 5 files my original rule works; at 50 files scattered mini-essays become unsearchable archaeology. This repo already has the record half — the attempts/ journal; it just needs decision IDs.
+Finding 3 — rot and slop. MIT's comm lab: the worst comment is the stale one that no longer matches its code. So the rule adds: a lagging comment is a bug, fixed with the change it misdescribes. And TODOs never live as comments — they file to THINGS.MD, which is exactly what it's for. (Edge case, named: generated/vendored files like the tachyons css are never annotated. Positive edge: agents — me — narrate what by default; this rule is the leash.)
+Revised rule, replacing my earlier line:
+- Comments: never what; each comment is one decision — why here, what must stay true, or why not — in one short line. The full record (context, rejected paths, date) lives once in the repo journal, cited by name; a comment that no longer matches its code is a bug; TODOs and open questions are journal entries, never comments.
+```
+
+attention mechanism
+---
+```
+Rules don't win by position; they win by cue-match. Attention is content-addressed: when the agent is mid-diff, its next-token need matches the situation words in context — the rule that gets retouched is the one carrying those words. "Diamonds" never triggers during code-writing because the diamond vocabulary isn't in the working context; "~100 lines," "diff," "cut," "decompose" are. So the writing law you just discovered: write each rule in the native vocabulary of the situation it governs — surface by token-match when the situation arises. That, plus the file staying one screen, is "the right attention" in the current paradigm.
+Now v4 — the arc of everything you said, one line: coal-generators (your original why) + liability (2016) + writing-is-proofreading (craft) + earn-the-facet (diamond) + core-vitals→recurse→forced-conclusion (cognition) + attention cues (this turn):
+- Code is concluded, not drafted: name the essentials a diff must keep true, infer from them until the smallest expression that keeps all is forced, then cut the rest — past ~100 lines a diff is the signal to decompose, never to golf.
+Every element is now load-bearing: "diff"/"~100 lines" latch attention where the situation lives; "name → infer → forced" is a procedure the loop can execute in its thinking trace; "cut" carries the diamond inside the operative verb; "decompose, never golf" is the negative constraint that fires hardest.
+```
+
+vim programmer
+---
+```
+The rule, plain:
+Code is concluded, not drafted: name the essentials a diff must keep true, infer from them to the smallest expression that keeps all, cut the rest — past ~100 lines a diff is the signal to decompose, never to golf.
+Does it actually help — yes, with one honest limit. It helps because it's checkable procedure with anchors (diff, ~100 lines, decompose): the model can execute it step-by-step in its reasoning trace, and attention finds it when the situation matches. The limit: it conditions, it doesn't compel — a rule is bias, not a law of physics; enforcement-only at the hook layer.
+```
+
+one single rule that will turn the whole experience
+---
+```
+- Ask single plain questions, one at a time — each names its exact decision, closed by a yes/no; no multiple-choice forms.
+```
+
+AGENTS.md summarized
+---
+```
+The review is complete — all four originals checked, every rule landed, read-back verified. One screen of truth:
+# Rules — final state, 7 lines, each forged this session
+1. one concept per reply      — one screen max, name-and-stop   (upgraded: screen anchor)
+2. one task at a time          — enumerate broad asks first      (upgraded: anti-collapse clause)
+3. confirm before acting       — each proposal earns its own yes (upgraded: no momentum)
+4. single plain questions      — artifact in the question, yes/no (upgraded: positive form)
+5. comments are the ledger     — why/why-not, journal-cited      (forged from MDN+ADR research)
+6. code is concluded, not drafted — name→infer→forced minimum    (forged: liability✕diamond✕attention)
+7. edits are vim-keystrokes    — smallest unit, traceable lines  (forged: surgical✕vim)
+Plus the session's own receipts filed along the way: the DSMOToken four-tier + one-line budget (freed ~1,500–8,000 tokens/turn), and two named-and-stopped findings waiting in the journal for their own turns: the twin harvest candidates (verified-before-claimed, no-speculative-design) and the GEMINI.md mirror-drift.
+```
+
+attempt-02 charter
+---
+```
+- attempt-02 · charter: the b&w shell of the idea — mock-first, shell-first; app code waits behind the settled shell. The /app folder exists (created prematurely, kept; tachyons 4.12.0 frozen in its lockfile) and idles until the shell statue is cut. mocks/: v01-token-sheet.html (token fixture, judged when scales are argued) · v02-shell.html (the idea's shell — the chartered object, awaiting keep/kill verdicts).
+```
