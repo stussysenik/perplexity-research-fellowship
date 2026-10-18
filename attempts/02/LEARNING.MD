@@ -1,0 +1,107 @@
+- I guess a rule that I learned:
+```
+One concept per reply. One task at a time — finish or propose before opening new scope. Confirm before git history changes, file writes, or anything new. Plain single questions, no multiple-choice forms.
+```
+
+interesting excerpts from the convo
+---
+```
+My take: skip strict Conventional Commits (feat:/fix:/chore:) — that exists for changelog automation on shipped libraries; your repo is a research log, and attempt-01: log oct-18 notes says more than chore: update attempt logs.
+```
+
+```
+don't pre-organize a journal that's still growing; structure should emerge from attempts, not from a scheme invented now. What exists already is fine for it: two layers only
+```
+
+repo vs worktree
+---
+```
+Worktree vs branch, the clearest concrete frame — your repo, one shared history, two mechanics:
+- Branch — one desk. git checkout exp-x swaps the papers on this desk; git checkout main swaps them back. You cannot have both papers out at once. (Today literally: the rebase refused because the desk is cluttered with your build.)
+- Worktree — a second desk. git worktree add ../prf-run attempt-01 creates another folder on disk; both desks exist simultaneously, sharing the same filing cabinet (.git). Attempt app runs pnpm dev on desk A for hours, while you write PRD on desk B — nobody swaps, nobody blocks, nothing stashes.
+Different property: branch = switch between states. Worktree = hold both. That's the whole difference.
+```
+
+git tags
+---
+```
+Git stamps two dates per commit: author date (when you wrote it — survives every rewrite; ours stayed Oct 16/18 through today's four rebases) and committer date (when the commit object was last rebuilt — changes only during rebase/amend). There is no spontaneous rewriting in git: the only thing that ever alters history is a command you type deliberately. And the "wrong operation" insurance is built-in: git reflog is a journal of every HEAD move for ~90 days — a botched rebase, a reset, even a deleted branch is recoverable from it; nothing in git is truly destroyed silently.
+For hardcoding dates so they exist outside git's moving parts, the native move is a tag — an annotated tag is a frozen pointer with its own date, immune to rebase (rebasing moves branches; tags it never moves). git tag attempt-01 7998917, git tag attempt-02 769589d — attempt boundaries become landmarks, and pushable ones (git push --tags) become an offsite copy in one line.
+```
+
+git concepts
+---
+```
+Tag, one line: it's a permanent sticky note on a commit — "attempt 1 ends here" — use it when a moment is worth finding forever, and you never move it. The other handy git tools (reflog = undo journal, stash = shelf, bisect = half-at-a-time bug hunt) I'll bring one at a time, only when they fit a real moment.
+The real fix is the rule. Proposed exact edit to ~/.config/opencode/AGENTS.md, replacing line 3:
+- One concept per reply, minimum words: teach with one relatable analogy, not paragraphs — and if a second concept is tempted, name it and stop.
+```
+
+key-less concepts and such
+---
+```
+Principle set — vault, gate, burn, carried by one analogy: a key is cash; you never tape cash into a diary (copying a diary photos it forever), it lives in your pocket.
+1. Vault — a key exists in exactly one pocket (env var or the tool's own key store, like opencode's); never inside any repo file. New tool needing a key? The key goes to the pocket, the config gets a pointer.
+2. Gate — nothing gets committed without a secret scan of what crosses (grep for sk_, key=, token= patterns) — report first, commit second. You never scan yourself; I show you the gate report before each commit of anything config-like.
+3. Burn — a key that slips into history is dead the moment you notice: revoke at the provider, mint a new one into the pocket. No archaeology, no debate.
+That's the whole philosophy — three words, each one a checkpoint you can even do mentally: where does it live / what crosses / is it dead.
+With the principles in hand, the pending job degenerates to mechanics: one env var pocket (LONGCAT_API_KEY), a keyless jsonc, then the full config lands in git. Run it?
+```
+
+pocket vs .env
+---
+```
+The concrete shape — one concept: commit the label, gitignore the value.
+In practice every setup learns two files:
+.gitignore      .env                ← real values (the pocket)
+.env.example    LONGCAT_API_KEY=    ← names + comments only (committed)
+.env = your pocket, never ink. .env.example = the label that goes in the album, saying "the wallet named LONGCAT_API_KEY sits here" — anyone cloning your setup (including future-you on a new machine) copies the example, fills in their own pocket, and your config code reads env.LONGCAT_API_KEY, pointing at the pocket.
+Commit flow, then, is mechanical and always the same: value files (*.env, auth stores, key-inlined configs) → .gitignore; name files (.env.example, keyless configs) → git; gate screenshot before every commit of new things.
+Ours maps exactly: LONGCAT_API_KEY=... → pocket, keyless opencode.jsonc → ink, full config → git. That flow now deserves its "run?" — and worth saying plainly: I'd verify {env:...} syntax in opencode docs during the run, never guess it.
+```
+
+.env
+---
+```
+Prevention distilled — automation over vigilance — each leak limb gets a lock that works without you remembering anything:
+- Gate at the door: a git pre-commit hook (gitleaks is the standard scanner) bars git commit from succeeding if a secret-pattern is in staged files — the wrong click becomes impossible, not unlikely. Since you now run multiple repos, this hook lands once, globally (~/.config/git/hooks, one core.hooksPath line) and guards every future repo for free.
+- Pocket stays a file: .env as an ignored file beats typing export KEY=... in a terminal — the export form is also a diary (.bash_history keeps it verbatim). File ignored + read only by the process that needs it = the fewest photocopies.
+- Never paste a key into chat/agents/issues: any message surface can be a diary; the pointer form ($LONGCAT_API_KEY) is what travels.
+- Burn drill is part of prevention: knowing today that a leak = revoke + reissue (10 min, panic-free) is what makes every other lock relaxing rather than load-bearing.
+All four collapse to one habit: make the machine carry the checks (gitleaks) while you carry the judgment. Same story locally: gate installed globally, then key → .env pocket, keyless jsonc + labels committed — run it?
+```
+
+new concept threat modeling
+---
+```
+Your instinct is the actual discipline — threat modeling: think like a burglar, walk the house, one lock per door. A single strong lock on a house with six windows isn't security. For a machine holding your key pocket, the paths are enumerable, so let me check the two I can verify right now while you own the third:
+```
+
+concepts
+---
+```
+The walk, paths enumerated with today's locks:
+path in	state	lock
+steal/physically read disk	open — both ext4 partitions are unencrypted	full-disk encryption (LUKS) — the big one; it's a migration-level change, not a config tweak
+remote in (SSH/network)	locked — nothing listening on :22	already done by default
+invisible copies (backup/sync/dotfiles push)	unknown — the classic leak: a sync service dutifully reproduces .env somewhere else	you tell me what syncs this home
+file permissions	pending	chmod 600 when the pocket file is born
+software walking the box	out of your hands	outside solo scope
+So security isn't "strong things," it's each list item having a lock or a no-op decision — the same enumerate → lock → re-walk loop applies every time a new tool enters the machine (that's the transferable skill).
+One question: does any backup or sync service touch this home directory (Syncthing, Timeshift, rsync job, nextcloud, dotfiles push)?
+```
+
+right-sized tier
+---
+```
+Honest answer: it's the right-sized tier, not the maximum tier — and proportionality is the concept here. Three rungs on the ladder:
+1. Today's plan (your pending run) — key out of ink, gate at commit, pointers only. Kills the leak class that actually happens to solo devs: accidental copy into git/chat/cloud. Proportionate to current inventory: one API key, nothing synced, no remote.
+2. Next rung (buys nothing until stakes grow) — OS keyring (unlock-on-use agent), per-key spend caps at the provider, rotation schedule. Justified the day you hold a key whose leak costs money at pace.
+3. The ceiling (mission tier) — LUKS whole-disk at next reinstall, hardware-key unlock, per-file encryption. That's the "most safety possible" and it's a hardware project, not a repo tweak — per locks follow inventory, not now.
+Residual risk even after today's run, said plainly: any process running as your user can read the pocket file, and the disk stays unencrypted — those are rung-2/3 problems and their blast radius is capped by one cheap thing we can do on rung 1.5: set a spend/quota limit in LongCat's dashboard if it offers one (a leaked key that can only burn $5 is a 5-dollar problem — the cheapest lock in the building).
+```
+
+note: right-sized tier, one concept per sentence
+
+my decisions prioritized
+---
