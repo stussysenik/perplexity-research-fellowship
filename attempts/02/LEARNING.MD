@@ -175,3 +175,36 @@ attempt-02 charter
 ```
 - attempt-02 · charter: the b&w shell of the idea — mock-first, shell-first; app code waits behind the settled shell. The /app folder exists (created prematurely, kept; tachyons 4.12.0 frozen in its lockfile) and idles until the shell statue is cut. mocks/: v01-token-sheet.html (token fixture, judged when scales are argued) · v02-shell.html (the idea's shell — the chartered object, awaiting keep/kill verdicts).
 ```
+
+mock ledger · oct-19
+---
+```
+- v02 → killed by verdict ("still pretty bad": no real IA, no demo scenario). v03 → layout-math pass (compiler caught footer below fold + bad breakpoint). v04 → + data-fb anchors + inspector bridge. v05 → real IA + cortisol demo scenario. v06 → coordinate-driven: KIT_HUD sliders/targets, KIT_CHECK, canvas modes (move/text/measure, rulers, grid, snap).
+- _kit/ born (moved out of /data/tmp scratch): inspector.js · dev-hud.js · canvas.js · check.mjs · kit-e2e.mjs · canvas-e2e.mjs · package.json · KIT.MD. Pattern sources: stussysenik/clean-writer DevControls + ToggleButton (sliders/aria/persistence), Lovable/v0 select-and-describe (anchors→comments), Deiko batch verdicts.
+- AGENTS.md rule line (mocks carry the kit · anchor·axis·value talk · a version holds only on your yes) drafted, intentionally UNLANDED until the kit has been held and its yes given.
+```
+
+UI identifier
+---
+```
+capability                      solved by            our form in the kit
+point at exact element          Lovable (compile-    data-fb anchors + auto-path
++ stable id                     time JSX ids)        fallback in inspector.js
+click → describe change         Lovable "Select      inspector comment + export
+as context                      elements"            verdict set
+introduce edits, diffable       v0 design mode       vNN files, keep-list carried
+versions                        (apply→version)      forward
+panel of named axes             v0 design panel      dev-hud sliders from
+(typography/spacing/…) + NL                          KIT_HUD coords
+matrix coordinates + grid       Figma/v0 geometry    ruler overlay (x×y) +
+math verification                                    check.mjs assertions
+toggle infrastructure,          clean-writer         dev-hud toggle rail
+aria-pressed, persistence       DevControls/         + localStorage storage
+                                ToggleButton
+batch feedback [1]…[n]          Deiko                numbered verdict set
+verify-by-machine, not          our AGENTS craft     compiler + e2e green
+hope                            (landed today)       before handover
+ask = extent (creates/          our AGENTS craft     extent clause on
+appears/touches/undoes)         (landed today)       every stage change
+Two honest exclusions: what industry solves for shipping apps (cloud dev servers, HMR-over-network, AST surgery on generated code) stays out — the mock stage doesn't need it at all; and anything the kit can't script a test for fails loudly instead of pretending.
+```
