@@ -1,0 +1,127 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>epistemic canvas · mock v05 · ia + demo scenario</title>
+<link rel="stylesheet" href="https://unpkg.com/tachyons@4.12.0/css/tachyons.min.css">
+<script src="_kit/inspector.js" defer></script>
+<div class="vh-100 flex flex-column flex-row-l sans-serif">
+
+  <aside data-fb="sidebar" class="w-100 w-25-l h-25 h-100-l ba b--black-10 pa3 overflow-auto flex-shrink-0">
+    <div data-fb="brand">
+      <p class="f5 mt0 mb1">epistemic canvas</p>
+      <p class="f7 ttu tracked black-30 mt0 mb4">research log · attempt 2</p>
+    </div>
+
+    <p class="f7 ttu tracked black-30 mt0 mb2">sessions</p>
+
+    <div data-fb="session-row-1" class="flex items-start mb3">
+      <span data-fb="dot-verified" class="dib w1 h1 br-100 bg-black mt1 mr2 flex-shrink-0"></span>
+      <div>
+        <p class="f6 mt0 mb1">cortisol flag · unit mismatch</p>
+        <p class="f7 black-30 mt0 mb0">6 statements · quote-only</p>
+      </div>
+    </div>
+
+    <div data-fb="session-row-2" class="flex items-start mb3">
+      <span data-fb="dot-unverified" class="dib w1 h1 br-100 bg-black-40 mt1 mr2 flex-shrink-0"></span>
+      <div>
+        <p class="f6 black-50 mt0 mb1">word-level zoom demo</p>
+        <p class="f7 black-30 mt0 mb0">checking traces…</p>
+      </div>
+    </div>
+
+    <div data-fb="session-row-3" class="flex items-start">
+      <span data-fb="dot-free" class="dib w1 h1 br-100 ba b--black mt1 mr2 flex-shrink-0"></span>
+      <div>
+        <p class="f6 black-50 mt0 mb1">free riff</p>
+        <p class="f7 black-30 mt0 mb0">mode · free</p>
+      </div>
+    </div>
+
+    <p data-fb="dot-legend" class="f7 black-30 mt4 mb0">● verified &nbsp; ◐ unverified &nbsp; ○ free</p>
+  </aside>
+
+  <main class="flex-auto flex flex-column min-h-0">
+    <div class="flex-auto overflow-auto pa4">
+
+      <p data-fb="user-turn-1" class="f6 black-50 mb4 mt0 tr">you — meridian labs flagged my morning cortisol, 2.1. is their range wrong or my value?</p>
+
+      <article data-fb="answer-card-1" class="pa4 ba b--black-20 mb4 mt0">
+        <blockquote data-fb="answer-quote-1" class="serif f5 measure lh-copy mt0 mb0">Meridian states the morning reference as 6.2–18.0 µg/dL. Your entry reads 2.1 mg/dL — a thousandfold unit of measure apart, which alone explains the flag.</blockquote>
+
+        <details data-fb="statements-1" open class="mt3">
+          <summary class="f7 tracked pointer">statements (4) · expanded</summary>
+
+          <ul class="f7 pl3 mt2 mb0">
+            <li data-fb="s1" class="mb1">the morning reference is stated in µg/dL · VER</li>
+            <li data-fb="s2" class="mb1">2.1 µg/dL would sit below the range · VER</li>
+            <li data-fb="s3" class="mb1">the entry was typed in the mg/dL field · VER</li>
+            <li data-fb="s4" class="mb0 black-50">the flag reflects a unit slip, not a low result · PAR</li>
+          </ul>
+        </details>
+
+        <p data-fb="status-1" class="f7 black-30 mt3 mb0">3 verified · 1 paraphrased · traces on</p>
+      </article>
+
+      <p data-fb="user-turn-2" class="f6 black-50 mb4 mt0 tr">you — so the flag is on me?</p>
+
+      <article data-fb="answer-card-2" class="pa4 ba b--black-20 mt0">
+        <blockquote data-fb="answer-quote-2" class="serif f5 measure lh-copy mt0 mb0">On the entry form, not on your blood. Converted, 2.1 mg/dL is 2100 µg/dL — absurd; entered as µg/dL the value passes the reference cleanly.</blockquote>
+
+        <details data-fb="statements-2" class="mt3">
+          <summary class="f7 tracked pointer">statements (2) · collapsed</summary>
+
+          <ul class="f7 pl3 mt2 mb0">
+            <li class="mb1">2.1 mg/dL converts to 2100 µg/dL · VER</li>
+            <li class="mb0">as µg/dL the value passes the reference · VER</li>
+          </ul>
+        </details>
+
+        <p data-fb="status-2" class="f7 black-30 mt3 mb0">2 verified · 0 paraphrased · traces on</p>
+      </article>
+    </div>
+
+    <footer data-fb="composer" class="pa3 ba b--black-10 flex-shrink-0">
+      <div data-fb="composer-input" class="ba b--black-20 pa2 mb2 f6 black-80">so 2.1 µg/dL passes — the mg/dL field was the slip?</div>
+
+      <div data-fb="composer-toolbar" class="flex flex-wrap items-center justify-between">
+        <p data-fb="mode-chips" class="f7 ma0">
+          <span data-fb="chip-quote-only" class="ph2 pv1 mr1 ba b--black bg-black white">quote-only</span>
+          <span data-fb="chip-free" class="ph2 pv1 ba b--black-20 black-50">free</span>
+        </p>
+        <p data-fb="key-strip" class="f7 black-30 mb0 w-100-m mt2-m tc-m">gemini flash · your key</p>
+      </div>
+    </footer>
+  </main>
+
+  <section data-fb="evidence-sheet" class="w-100 w-40-l h-40 h-100-l ba b--black-10 pa3 overflow-auto">
+    <p class="f7 ttu tracked black-30 mt0 mb3">evidence sheet</p>
+
+    <article data-fb="evidence-card-1" class="pa3 ba b--black-20 mb3 mt0">
+      <p class="f7 black-30 mt0 mb2">s1 · meridian metabolic panel · reference sheet</p>
+
+      <blockquote data-fb="evidence-quote-1" class="serif f6 measure ma0 mb2 pl2 bl bw1 b--black">morning cortisol, adult: 6.2–18.0 µg/dL</blockquote>
+
+      <p class="f7 mt0 mb1">S1 · strengthens · VER</p>
+      <p data-fb="trace-1" class="f7 black-30 mt0 mb0">trace S1:p2:c41–49 · <span class="ba b--black-20 ph1">open zoom</span></p>
+    </article>
+
+    <article data-fb="evidence-card-2" class="pa3 ba b--black-20 mb3 mt0">
+      <p class="f7 black-30 mt0 mb2">s3 · result entry form · screenshot</p>
+
+      <p data-fb="evidence-paraphrase-2" class="f6 measure mt0 mb2">the value field is labeled "mg/dL" and the entry read 2.1.</p>
+
+      <p class="f7 mt0 mb1">S3 · supports · VER</p>
+      <p data-fb="trace-2" class="f7 black-30 mt0 mb0">trace S3:p1:c03–14 · <span class="ba b--black-20 ph1">open zoom</span></p>
+    </article>
+
+    <article data-fb="evidence-card-3" class="pa3 ba b--black-20 mt0">
+      <p class="f7 black-30 mt0 mb2">s4 · same thread · assistant turn 2</p>
+
+      <p data-fb="evidence-paraphrase-1" class="f6 measure mt0 mb2">the flag reflects a unit slip, not a low result.</p>
+
+      <p class="f7 mt0 mb1">S4 · paraphrase of · S1–S3 · PAR</p>
+      <p data-fb="trace-3" class="f7 black-30 mt0 mb0">trace S4:p6:c88–95</p>
+    </article>
+  </section>
+</div>

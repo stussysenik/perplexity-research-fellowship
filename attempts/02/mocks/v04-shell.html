@@ -1,0 +1,116 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>epistemic canvas · mock v04 · shell + anchors</title>
+<link rel="stylesheet" href="https://unpkg.com/tachyons@4.12.0/css/tachyons.min.css">
+<script src="_kit/inspector.js" defer></script>
+<div class="vh-100 flex flex-column flex-row-l sans-serif">
+
+  <aside data-fb="sidebar" class="w-100 w-25-l h-25 h-100-l ba b--black-10 pa3 overflow-auto flex-shrink-0">
+    <div data-fb="brand">
+      <p class="f5 mt0 mb1">epistemic canvas</p>
+      <p class="f7 ttu tracked black-30 mt0 mb4">research log · attempt 2</p>
+    </div>
+
+    <p class="f7 ttu tracked black-30 mt0 mb2">sessions</p>
+
+    <div data-fb="session-row-1" class="flex items-start mb3">
+      <span data-fb="dot-verified" class="dib w1 h1 br-100 bg-black mt1 mr2 flex-shrink-0"></span>
+      <div>
+        <p class="f6 mt0 mb1">state carries verification</p>
+        <p class="f7 black-30 mt0 mb0">5 statements · quote-only</p>
+      </div>
+    </div>
+
+    <div data-fb="session-row-2" class="flex items-start mb3">
+      <span data-fb="dot-unverified" class="dib w1 h1 br-100 bg-black-40 mt1 mr2 flex-shrink-0"></span>
+      <div>
+        <p class="f6 black-50 mt0 mb1">word-level zoom demo</p>
+        <p class="f7 black-30 mt0 mb0">checking traces…</p>
+      </div>
+    </div>
+
+    <div data-fb="session-row-3" class="flex items-start">
+      <span data-fb="dot-free" class="dib w1 h1 br-100 ba b--black mt1 mr2 flex-shrink-0"></span>
+      <div>
+        <p class="f6 black-50 mt0 mb1">free riff</p>
+        <p class="f7 black-30 mt0 mb0">mode · free</p>
+      </div>
+    </div>
+
+    <p data-fb="dot-legend" class="f7 black-30 mt4 mb0">● verified &nbsp; ◐ unverified &nbsp; ○ free</p>
+  </aside>
+
+  <main class="flex-auto flex flex-column min-h-0">
+    <div class="flex-auto overflow-auto pa4">
+
+      <p data-fb="user-turn-1" class="f6 black-50 mb4 mt0 tr">you — does state carry verification?</p>
+
+      <article data-fb="answer-card-1" class="pa4 ba b--black-20 mb4 mt0">
+        <blockquote data-fb="answer-quote-1" class="serif f5 measure lh-copy mt0 mb0">Yes. The state cells verify claims, and every answer resolves into a statement list that keeps its own evidence addressable.</blockquote>
+
+        <details data-fb="statements-1" class="mt3">
+          <summary class="f7 tracked pointer">statements (3) · collapsed</summary>
+
+          <ul class="f7 pl3 mt2 mb0">
+            <li class="mb1">state carries verification · VER</li>
+            <li class="mb1">evidence stays word-addressable · VER</li>
+            <li class="mb0 black-50">the list collapses until opened · PAR</li>
+          </ul>
+        </details>
+
+        <p data-fb="status-1" class="f7 black-30 mt3 mb0">2 verified · 1 paraphrased · traces on</p>
+      </article>
+
+      <p data-fb="user-turn-2" class="f6 black-50 mb4 mt0 tr">you — and the word-level zoom?</p>
+
+      <article data-fb="answer-card-2" class="pa4 ba b--black-20 mt0">
+        <blockquote data-fb="answer-quote-2" class="serif f5 measure lh-copy mt0 mb0">Each claim resolves to a span id, like S1:p4:c83–95, so a trace opens at the exact words, never at the sentence.</blockquote>
+
+        <details data-fb="statements-2" class="mt3">
+          <summary class="f7 tracked pointer">statements (1) · collapsed</summary>
+
+          <ul class="f7 pl3 mt2 mb0">
+            <li class="mb0">span ids resolve word-level · VER</li>
+          </ul>
+        </details>
+
+        <p data-fb="status-2" class="f7 black-30 mt3 mb0">1 verified · traces on</p>
+      </article>
+    </div>
+
+    <footer data-fb="composer" class="pa3 ba b--black-10 flex-shrink-0">
+      <div data-fb="composer-input" class="ba b--black-20 pa2 mb2 f6 black-50">ask the next question…</div>
+
+      <div data-fb="composer-toolbar" class="flex flex-wrap items-center justify-between">
+        <p data-fb="mode-chips" class="f7 ma0">
+          <span data-fb="chip-quote-only" class="ph2 pv1 mr1 ba b--black bg-black white">quote-only</span>
+          <span data-fb="chip-free" class="ph2 pv1 ba b--black-20 black-50">free</span>
+        </p>
+        <p data-fb="key-strip" class="f7 black-30 mb0 w-100-m mt2-m tc-m">gemini flash · your key</p>
+      </div>
+    </footer>
+  </main>
+
+  <section data-fb="evidence-sheet" class="w-100 w-40-l h-40 h-100-l ba b--black-10 pa3 overflow-auto">
+    <p class="f7 ttu tracked black-30 mt0 mb3">evidence sheet</p>
+
+    <article data-fb="evidence-card-1" class="pa3 ba b--black-20 mb3 mt0">
+      <p class="f7 black-30 mt0 mb2">source · notebook 4 · p7 · verified quote</p>
+
+      <blockquote data-fb="evidence-quote-1" class="serif f6 measure ma0 mb2 pl2 bl bw1 b--black">The state cells verify claims, so the whole answer is quotable.</blockquote>
+
+      <p class="f7 mt0 mb1">S1 · strengthens</p>
+      <p class="f7 black-30 mt0 mb0">trace S1:p4:c83–95</p>
+    </article>
+
+    <article data-fb="evidence-card-2" class="pa3 ba b--black-20 mt0">
+      <p class="f7 black-30 mt0 mb2">source · turn 2 · paraphrase</p>
+
+      <p data-fb="evidence-paraphrase-1" class="f6 measure mt0 mb2">the span ids resolve word-level, not sentence-level.</p>
+
+      <p class="f7 mt0 mb1">S1 · from turn 2 · PAR</p>
+      <p class="f7 black-30 mt0 mb0">trace S1:p4:c83–95</p>
+    </article>
+  </section>
+</div>
