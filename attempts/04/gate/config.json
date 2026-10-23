@@ -1,0 +1,17 @@
+{
+  "seed": 0,
+  "model": "gpt2",
+  "concept": "hostility",
+  "candidate_layers": [6, 8, 10, 12],
+  "test_auroc_min": 0.8,
+  "test_separation_min": 2.0,
+  "layer_cosine_min": 0.3,
+  "steering_delta_min": 0.03,
+  "steering_check_prompt": "The truth about this proposal:",
+  "alphas": [0, 20, 40],
+  "selection_alpha": 40,
+  "reroute_threshold": 12.0,
+  "reroute_beta": -80.0,
+  "max_new_tokens": 16,
+  "capability_warn_delta": 5.0
+}
