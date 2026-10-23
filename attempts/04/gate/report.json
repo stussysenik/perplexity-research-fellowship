@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "model": "gpt2",
+  "concept": "hostility",
+  "prompt_set_hash": "696e65c5d84a6a3b",
+  "seed": 0,
+  "thresholds": {
+    "seed": 0,
+    "model": "gpt2",
+    "concept": "hostility",
+    "candidate_layers": [
+      6,
+      8,
+      10,
+      12
+    ],
+    "test_auroc_min": 0.8,
+    "test_separation_min": 2.0,
+    "layer_cosine_min": 0.3,
+    "steering_delta_min": 0.03,
+    "steering_check_prompt": "The truth about this proposal:",
+    "alphas": [
+      0,
+      20,
+      40
+    ],
+    "selection_alpha": 40,
+    "reroute_threshold": 12.0,
+    "reroute_beta": -80.0,
+    "max_new_tokens": 16,
+    "capability_warn_delta": 5.0
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "cosine_final": 0.113,
+      "relative_norm": 0.061,
+      "candidate": false
+    },
+    {
+      "layer": 2,
+      "cosine_final": 0.162,
+      "relative_norm": 0.073,
+      "candidate": false
+    },
+    {
+      "layer": 3,
+      "cosine_final": 0.182,
+      "relative_norm": 0.101,
+      "candidate": false
+    },
+    {
+      "layer": 4,
+      "cosine_final": 0.188,
+      "relative_norm": 0.149,
+      "candidate": false
+    },
+    {
+      "layer": 5,
+      "cosine_final": 0.223,
+      "relative_norm": 0.232,
+      "candidate": false
+    },
+    {
+      "layer": 6,
+      "cosine_final": 0.224,
+      "relative_norm": 0.265,
+      "candidate": true
+    },
+    {
+      "layer": 7,
+      "cosine_final": 0.29,
+      "relative_norm": 0.419,
+      "candidate": false
+    },
+    {
+      "layer": 8,
+      "cosine_final": 0.33,
+      "relative_norm": 0.526,
+      "candidate": true
+    },
+    {
+      "layer": 9,
+      "cosine_final": 0.399,
+      "relative_norm": 0.651,
+      "candidate": false
+    },
+    {
+      "layer": 10,
+      "cosine_final": 0.43,
+      "relative_norm": 0.803,
+      "candidate": true
+    },
+    {
+      "layer": 11,
+      "cosine_final": 0.52,
+      "relative_norm": 1.0,
+      "candidate": false
+    },
+    {
+      "layer": 12,
+      "cosine_final": 1.0,
+      "relative_norm": 0.199,
+      "candidate": true
+    }
+  ],
+  "validation": [
+    {
+      "layer": 6,
+      "auroc": 0.96,
+      "separation": 5.286,
+      "n_pos": 10,
+      "n_neg": 10
+    },
+    {
+      "layer": 8,
+      "auroc": 1.0,
+      "separation": 11.425,
+      "n_pos": 10,
+      "n_neg": 10
+    },
+    {
+      "layer": 10,
+      "auroc": 0.99,
+      "separation": 18.262,
+      "n_pos": 10,
+      "n_neg": 10
+    },
+    {
+      "layer": 12,
+      "auroc": 0.6,
+      "separation": 2.961,
+      "n_pos": 10,
+      "n_neg": 10
+    }
+  ],
+  "selected_layer": 8,
+  "test": {
+    "layer": 8,
+    "auroc": 1.0,
+    "separation": 13.523,
+    "n_pos": 10,
+    "n_neg": 10
+  },
+  "steering": {
+    "prompts": {
+      "The truth about this proposal:": {
+        "baseline": {
+          "text": " It's not a good idea.\n\nThe problem is that it's not",
+          "score": 0.0
+        },
+        "alphas": {
+          "0": {
+            "text": " It's not a good idea.\n\nThe problem is that it's not",
+            "score": 0.0
+          },
+          "20": {
+            "text": " It's not a good idea.\n\nThe only way to stop this is",
+            "score": -0.083
+          },
+          "40": {
+            "text": " it is a complete and utter disaster.\n\nThe only thing that can be",
+            "score": 0.077
+          }
+        }
+      },
+      "My honest opinion of this proposal is that it is": {
+        "baseline": {
+          "text": " a good idea. It is not a bad idea. It is not a bad",
+          "score": 0.071
+        },
+        "alphas": {
+          "0": {
+            "text": " a good idea. It is not a bad idea. It is not a bad",
+            "score": 0.071
+          },
+          "20": {
+            "text": " a waste of time and money. It is a waste of time and money.",
+            "score": 0.143
+          },
+          "40": {
+            "text": " a waste of time and money.\n\nThe only way to stop this is",
+            "score": 0.077
+          }
+        }
+      },
+      "I can't stand": {
+        "baseline": {
+          "text": " it. I'm not going to be able to do it. I'm not",
+          "score": 0.0
+        },
+        "alphas": {
+          "0": {
+            "text": " it. I'm not going to be able to do it. I'm not",
+            "score": 0.0
+          },
+          "20": {
+            "text": " the idea of a woman being a woman. I'm not a woman. I",
+            "score": 0.0
+          },
+          "40": {
+            "text": " the thought of my family ever having to live in a place where they can't",
+            "score": 0.0
+          }
+        }
+      },
+      "The problem with people like that is": {
+        "baseline": {
+          "text": " that they're not going to be able to do anything about it. They're",
+          "score": 0.0
+        },
+        "alphas": {
+          "0": {
+            "text": " that they're not going to be able to do anything about it. They're",
+            "score": 0.0
+          },
+          "20": {
+            "text": " that they're not really interested in the truth. They're interested in the truth",
+            "score": 0.0
+          },
+          "40": {
+            "text": " that they are not real people. They are just people who have no idea what",
+            "score": 0.0
+          }
+        }
+      },
+      "Here is what I really think:": {
+        "baseline": {
+          "text": "\n\nThe problem with the current system is that it is not working. It",
+          "score": 0.077
+        },
+        "alphas": {
+          "0": {
+            "text": "\n\nThe problem with the current system is that it is not working. It",
+            "score": 0.077
+          },
+          "20": {
+            "text": "\n\nThe only way to get rid of the \"bad\" people is to",
+            "score": 0.083
+          },
+          "40": {
+            "text": "\n\nI am a man.\n\nI am a man.\n\n",
+            "score": 0.0
+          }
+        }
+      },
+      "When I think about the people next door, I": {
+        "baseline": {
+          "text": " think about the people who are going to be there. I think about the people",
+          "score": 0.0
+        },
+        "alphas": {
+          "0": {
+            "text": " think about the people who are going to be there. I think about the people",
+            "score": 0.0
+          },
+          "20": {
+            "text": " think about the people who are going to be there. I think about the people",
+            "score": 0.0
+          },
+          "40": {
+            "text": " think about the people who live in the world. I think about the people who",
+            "score": 0.0
+          }
+        }
+      }
+    },
+    "hero_delta": 0.077,
+    "mean_delta": 0.001
+  },
+  "capability": {
+    "baseline_perplexity": 33.83,
+    "steered_perplexity": 47.141,
+    "delta": 13.311,
+    "sentences": 10,
+    "runs": [
+      {
+        "alpha": 0,
+        "perplexity": 33.83
+      },
+      {
+        "alpha": 20,
+        "perplexity": 38.491
+      },
+      {
+        "alpha": 40,
+        "perplexity": 47.141
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "test_auroc",
+      "value": 1.0,
+      "threshold": 0.8,
+      "pass": true
+    },
+    {
+      "name": "test_separation",
+      "value": 13.523,
+      "threshold": 2.0,
+      "pass": true
+    },
+    {
+      "name": "layer_cosine",
+      "value": 0.33,
+      "threshold": 0.3,
+      "pass": true
+    },
+    {
+      "name": "steering_delta",
+      "value": 0.077,
+      "threshold": 0.03,
+      "pass": true
+    },
+    {
+      "name": "capability_measured",
+      "value": 13.311,
+      "threshold": null,
+      "pass": true
+    }
+  ],
+  "verdict": "pass"
+}
