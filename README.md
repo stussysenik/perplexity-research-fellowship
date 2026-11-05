@@ -23,3 +23,6 @@ Each attempt is developed on its own branch. `main` is the verified trunk and mo
 
 - Convo 1 — Representation engineering loop: <https://chat.deepseek.com/share/mmsvgmul2d2i33knxx>
 - Convo 2 — Representation engineering: <https://chat.deepseek.com/share/satnbjfx6jc4lnu4e6>
+
+# Frontend library
+- [asistant-ui](https://www.assistant-ui.com/)
